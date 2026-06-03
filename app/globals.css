@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colors from design system */
+  --page-bg: #F4EDE3;
+  --surface-card: #FFFFFF;
+  --primary-text: #211C16;
+  --secondary-text: #6E665B;
+  --border-hairline: #E7DFD2;
+  --amber-accent: #D98A2B;
+  --green-success: #3C7111;
+  --green-box-fill: #E9EEDD;
+  --green-box-text: #4A6B1E;
+  --tomato-warning: #C2412D;
+  --tomato-box-fill: #F6E2DC;
+
+  /* Pills */
+  --getting-there-bg: #F6E7D2;
+  --getting-there-text: #B5701C;
+  --tried-once-bg: #ECE6DC;
+  --tried-once-text: #6E665B;
+  --reliable-bg: #E9EEDD;
+  --reliable-text: #4A6B1E;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-page-bg: var(--page-bg);
+  --color-surface-card: var(--surface-card);
+  --color-primary-text: var(--primary-text);
+  --color-secondary-text: var(--secondary-text);
+  --color-border-hairline: var(--border-hairline);
+  --color-amber-accent: var(--amber-accent);
+  --color-green-success: var(--green-success);
+  --color-green-box-fill: var(--green-box-fill);
+  --color-green-box-text: var(--green-box-text);
+  --color-tomato-warning: var(--tomato-warning);
+  --color-tomato-box-fill: var(--tomato-box-fill);
+
+  --color-getting-there-bg: var(--getting-there-bg);
+  --color-getting-there-text: var(--getting-there-text);
+  --color-tried-once-bg: var(--tried-once-bg);
+  --color-tried-once-text: var(--tried-once-text);
+  --color-reliable-bg: var(--reliable-bg);
+  --color-reliable-text: var(--reliable-text);
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-caveat: var(--font-caveat), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base style resets and layout rules */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--page-bg);
+  color: var(--primary-text);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fraunces settings for display text */
+.font-serif,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 0;
+  font-feature-settings: "dlig" 0;
+  font-variant-ligatures: no-discretionary-ligatures;
+}
+
+/* Safe area inset helper classes */
+.pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pb-safe-footer {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom) + 1.5rem) !important;
+}
+
+/* Selection premium color styling */
+::selection {
+  background-color: var(--getting-there-bg);
+  color: var(--getting-there-text);
 }

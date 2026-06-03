@@ -34,3 +34,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Adding new dish photos
+
+* Put app-rendered images inside `public/images/<dishId>/`.
+* Use simple names like `01-done.jpg`, `01-cooking.jpg`, `recipe-hero.jpg`.
+* Use 4:3 or 3:2 photos when possible.
+* One good done photo is enough.
+* 3–4 photos is the comfortable maximum.
+* Avoid stock photos in the final public app.
+* Temporary sample photos are okay during development, but final entries should use original photos.
+* Always write alt text.
+
